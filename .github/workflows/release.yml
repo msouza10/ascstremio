@@ -111,7 +111,7 @@ jobs:
       - run: scripts/build-release.sh --base-url "https://github.com/${{ github.repository }}/releases/latest/download"
       - run: scripts/check-no-secrets.sh dist/ascstremio-latest.tar.gz
       - run: scripts/smoke-install.sh dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pacote-linux
           path: dist/
@@ -134,7 +134,7 @@ jobs:
           command -v 7z >/dev/null || sudo apt-get install -y --no-install-recommends 7zip
           7z x -y -o"$RUNNER_TEMP/exe" dist/AscStremio-Setup-*.exe >/dev/null
           scripts/audit-secrets.sh --dir "$RUNNER_TEMP/exe"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: instalador-windows
           path: dist/AscStremio-Setup-*.exe*
