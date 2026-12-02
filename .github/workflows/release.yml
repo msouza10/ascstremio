@@ -195,7 +195,7 @@ jobs:
             type=match,pattern=(\d+\.\d+),group=1,value=${{ needs.target.outputs.version }}
             type=raw,value=latest
       # Testa a imagem nativa antes de publicar a multi-arquitetura.
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -205,7 +205,7 @@ jobs:
       - name: Nenhum segredo na imagem (gitleaks sobre o sistema de arquivos)
         run: scripts/audit-secrets.sh --image ascstremio:release-test
       - id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
