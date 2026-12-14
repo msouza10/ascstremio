@@ -25,7 +25,7 @@
   "dependencies": {
     "parse-torrent": "11.0.24",
     "stremio-addon-sdk": "1.6.10",
-    "tough-cookie": "6.1.0",
+    "tough-cookie": "6.1.1",
     "webtorrent": "^3.0.21"
   }
 }
